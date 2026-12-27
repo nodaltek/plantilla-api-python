@@ -1,0 +1,7 @@
+# En el servidor: IMAGEN=ghcr.io/nodaltek/mi-proyecto:latest docker compose up -d
+services:
+  api:
+    image: ${IMAGEN:-api-local}
+    build: .
+    restart: unless-stopped
+    ports: ["8000:8000"]
